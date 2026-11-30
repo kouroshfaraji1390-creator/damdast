@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماشین‌حساب سود و تخفیف | محاسبه سود فروش و قیمت بعد از تخفیف | دم‌دست</title>
+<meta name="description" content="سود فروش و درصد سود را از روی قیمت خرید و فروش حساب کنید، قیمت بعد از تخفیف را ببینید و قیمت فروش را با سود دلخواه تعیین کنید — با فرمول و مثال عددی.">
+<meta property="og:title" content="ماشین‌حساب سود و تخفیف | محاسبه سود فروش و قیمت بعد از تخفیف | دم‌دست">
+<meta property="og:description" content="سود فروش، درصد سود، قیمت بعد از تخفیف و قیمت فروش با سود دلخواه — با فرمول و مثال عددی.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">دم‌دست<small>ابزار، قیمت و خبر؛ همه در یک‌جا</small></a>
+    <nav>
+      <a href="index.html#tools">ابزارها</a>
+      <a href="index.html#prices">قیمت‌ها</a>
+      <a href="about.html">درباره ما</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="breadcrumb"><a href="index.html">دم‌دست</a> ← <a href="index.html#tools">ابزارها</a> ← ماشین‌حساب سود و تخفیف</p>
+  <h1>ماشین‌حساب سود و تخفیف</h1>
+  <p class="sub">سود فروش و درصد سود را از روی قیمت خرید و فروش حساب کنید، قیمت بعد از تخفیف را ببینید و قیمت فروش را با سود دلخواه تعیین کنید.</p>
+
+  <div class="card gold">
+    <h2>۱) سود فروش</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="buy1">قیمت خرید (تومان)</label>
+        <input type="text" id="buy1" inputmode="numeric" value="۱۰۰٬۰۰۰">
+      </div>
+      <div class="field">
+        <label for="sell1">قیمت فروش (تومان)</label>
+        <input type="text" id="sell1" inputmode="numeric" value="۱۳۰٬۰۰۰">
+      </div>
+    </div>
+    <p class="hint">هر دو قیمت باید بیشتر از صفر باشند. اگر قیمت فروش کمتر از قیمت خرید باشد، نتیجه زیان است.</p>
+    <div class="out" id="out1"><small>سود</small><span class="big">—</span></div>
+    <table class="result" id="resultTable1" hidden>
+      <tr><td id="rProfitLabel1">سود</td><td id="rProfit1">—</td></tr>
+      <tr><td>درصد سود (روی قیمت خرید)</td><td id="rMarkup1">—</td></tr>
+      <tr><td>حاشیه سود (روی قیمت فروش)</td><td id="rMargin1">—</td></tr>
+      <tr><td>قیمت خرید</td><td id="rBuy1">—</td></tr>
+      <tr><td>قیمت فروش</td><td id="rSell1">—</td></tr>
+    </table>
+    <div class="row">
+      <button class="btn-primary" type="button" id="copyBtn1">کپی نتیجه</button>
+      <button class="btn-ghost" type="button" id="shareBtn1">اشتراک‌گذاری</button>
+    </div>
+    <p class="examples">مثال:
+      <button class="chip" type="button" data-a="100000" data-b="130000">خرید ۱۰۰ هزار، فروش ۱۳۰ هزار</button>
+      <button class="chip" type="button" data-a="500000" data-b="650000">خرید ۵۰۰ هزار، فروش ۶۵۰ هزار</button>
+      <button class="chip" type="button" data-a="80000" data-b="70000">خرید ۸۰ هزار، فروش ۷۰ هزار (زیان)</button>
+    </p>
+    <p class="formula">سود = قیمت فروش − قیمت خرید</p>
+    <p class="formula">درصد سود = سود ÷ قیمت خرید × ۱۰۰</p>
+    <p class="meta">مثال: خرید ۱۰۰٬۰۰۰ تومان و فروش ۱۳۰٬۰۰۰ تومان یعنی سود ۳۰٬۰۰۰ تومان، درصد سود ۳۰٪ و حاشیه سود حدود ۲۳٫۱٪.</p>
+  </div>
+
+  <div class="card">
+    <h2>۲) تخفیف — قیمت بعد از تخفیف</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="price2">قیمت کالا (تومان)</label>
+        <input type="text" id="price2" inputmode="numeric" value="۲۰۰٬۰۰۰">
+      </div>
+      <div class="field">
+        <label for="off2">درصد تخفیف (٪)</label>
+        <input type="text" id="off2" inputmode="decimal" value="۲۵">
+      </div>
+    </div>
+    <p class="hint">قیمت باید بیشتر از صفر و درصد تخفیف بین ۰ تا ۱۰۰ باشد.</p>
+    <div class="out" id="out2"><small>قیمت نهایی</small><span class="big">—</span></div>
+    <table class="result" id="resultTable2" hidden>
+      <tr><td>قیمت نهایی</td><td id="rFinal2">—</td></tr>
+      <tr><td>مبلغ تخفیف</td><td id="rSaved2">—</td></tr>
+      <tr><td>قیمت کالا</td><td id="rPrice2">—</td></tr>
+      <tr><td>درصد تخفیف</td><td id="rOff2">—</td></tr>
+    </table>
+    <div class="row">
+      <button class="btn-primary" type="button" id="copyBtn2">کپی نتیجه</button>
+      <button class="btn-ghost" type="button" id="shareBtn2">اشتراک‌گذاری</button>
+    </div>
+    <p class="examples">مثال:
+      <button class="chip" type="button" data-a="200000" data-b="25">۲۰۰ هزار با ۲۵٪ تخفیف</button>
+      <button class="chip" type="button" data-a="1000000" data-b="10">۱ میلیون با ۱۰٪ تخفیف</button>
+      <button class="chip" type="button" data-a="350000" data-b="40">۳۵۰ هزار با ۴۰٪ تخفیف</button>
+    </p>
+    <p class="formula">قیمت نهایی = قیمت × (۱ − درصد تخفیف ÷ ۱۰۰)</p>
+    <p class="formula">مبلغ تخفیف = قیمت × درصد تخفیف ÷ ۱۰۰</p>
+    <p class="meta">مثال: کالای ۲۰۰٬۰۰۰ تومانی با ۲۵٪ تخفیف، ۵۰٬۰۰۰ تومان تخفیف می‌خورد و قیمت نهایی آن ۱۵۰٬۰۰۰ تومان می‌شود.</p>
+  </div>
+
+  <div class="card">
+    <h2>۳) قیمت فروش با سود دلخواه</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="cost3">قیمت خرید (تومان)</label>
+        <input type="text" id="cost3" inputmode="numeric" value="۱۰۰٬۰۰۰">
+      </div>
+      <div class="field">
+        <label for="pct3">درصد سود دلخواه (٪)</label>
+        <input type="text" id="pct3" inputmode="decimal" value="۲۰">
+      </div>
+    </div>
+    <p class="hint">قیمت خرید باید بیشتر از صفر و درصد سود صفر یا بیشتر باشد.</p>
+    <div class="out" id="out3"><small>قیمت فروش</small><span class="big">—</span></div>
+    <table class="result" id="resultTable3" hidden>
+      <tr><td>قیمت فروش</td><td id="rSell3">—</td></tr>
+      <tr><td>مبلغ سود</td><td id="rProfit3">—</td></tr>
+      <tr><td>قیمت خرید</td><td id="rCost3">—</td></tr>
+      <tr><td>درصد سود</td><td id="rPct3">—</td></tr>
+    </table>
+    <div class="row">
+      <button class="btn-primary" type="button" id="copyBtn3">کپی نتیجه</button>
+      <button class="btn-ghost" type="button" id="shareBtn3">اشتراک‌گذاری</button>
+    </div>
+    <p class="examples">مثال:
+      <button class="chip" type="button" data-a="100000" data-b="20">خرید ۱۰۰ هزار با سود ۲۰٪</button>
+      <button class="chip" type="button" data-a="500000" data-b="30">خرید ۵۰۰ هزار با سود ۳۰٪</button>
+      <button class="chip" type="button" data-a="250000" data-b="15">خرید ۲۵۰ هزار با سود ۱۵٪</button>
+    </p>
+    <p class="formula">قیمت فروش = قیمت خرید × (۱ + درصد سود ÷ ۱۰۰)</p>
+    <p class="formula">مبلغ سود = قیمت خرید × درصد سود ÷ ۱۰۰</p>
+    <p class="meta">مثال: کالایی که ۱۰۰٬۰۰۰ تومان خریده‌اید با سود ۲۰٪ باید ۱۲۰٬۰۰۰ تومان فروخته شود؛ سود آن ۲۰٬۰۰۰ تومان است.</p>
+  </div>
+
+  <div class="card">
+    <h2>فرمول‌ها — درصد سود و حاشیه سود فرق دارند</h2>
+    <p>«درصد سود» معمولاً یعنی سود نسبت به قیمت خرید (مارک‌آپ)، اما «حاشیه سود» یعنی سود نسبت به قیمت فروش (مارجین). این دو عدد یکی نیستند:</p>
+    <p class="formula">درصد سود (مارک‌آپ) = سود ÷ قیمت خرید × ۱۰۰</p>
+    <p class="formula">حاشیه سود (مارجین) = سود ÷ قیمت فروش × ۱۰۰</p>
+    <p>مثال: کالایی را ۸۰۰٬۰۰۰ تومان می‌خرید و ۱٬۰۰۰٬۰۰۰ تومان می‌فروشید. سود ۲۰۰٬۰۰۰ تومان است؛ درصد سود ۲۰۰٬۰۰۰ ÷ ۸۰۰٬۰۰۰ = ۲۵٪ و حاشیه سود ۲۰۰٬۰۰۰ ÷ ۱٬۰۰۰٬۰۰۰ = ۲۰٪. پس «سود ۲۰ درصد» اگر منظورتان حاشیه سود باشد، با «سود ۲۰ درصد روی قیمت خرید» فرق می‌کند.</p>
+    <p>اگر هدفتان حاشیه سود مشخصی از قیمت فروش است، قیمت فروش این‌طور به دست می‌آید:</p>
+    <p class="formula">قیمت فروش = قیمت خرید ÷ (۱ − حاشیه سود هدف ÷ ۱۰۰)</p>
+    <p>مثلاً برای حاشیه سود ۲۰٪ روی خرید ۱۰۰٬۰۰۰ تومانی: ۱۰۰٬۰۰۰ ÷ ۰٫۸ = ۱۲۵٬۰۰۰ تومان.</p>
+  </div>
+
+  <div class="card">
+    <h2>بهای تمام‌شده فقط قیمت خرید نیست</h2>
+    <p>اگر فقط قیمت خرید را مبنا بگیرید، سود واقعی‌تان کمتر از چیزی می‌شود که حساب کرده‌اید. برای هر کالا این‌ها را هم جمع بزنید: هزینه حمل تا مغازه، بسته‌بندی و برچسب، و سهم سربار (اجاره، حقوق، برق) از هر واحد.</p>
+    <p>مثال: کالایی را ۲۰۰٬۰۰۰ تومان می‌خرید؛ حمل سهم هر واحد ۱۰٬۰۰۰، بسته‌بندی ۵٬۰۰۰ و سهم سربار ۱۵٬۰۰۰ تومان است؛ پس بهای تمام‌شده ۲۳۰٬۰۰۰ تومان است. اگر ۲۰٪ سود روی ۲۰۰ هزار تومان بگذارید و ۲۴۰ هزار تومان بفروشید، سود واقعی‌تان فقط ۱۰ هزار تومان است، یعنی حدود ۴٪ — نه ۲۰٪.</p>
+  </div>
+
+  <div class="card">
+    <h2>ورودی و خروجی یعنی چه</h2>
+    <ul class="tight">
+      <li><strong>قیمت خرید / بهای تمام‌شده:</strong> پولی که برای تهیه کالا داده‌اید؛ بهتر است همه هزینه‌های مستقیم و سهم سربار را هم در آن حساب کنید.</li>
+      <li><strong>قیمت فروش:</strong> پولی که مشتری می‌پردازد.</li>
+      <li><strong>سود:</strong> قیمت فروش منهای قیمت خرید؛ اگر منفی شد یعنی زیان کرده‌اید.</li>
+      <li><strong>درصد سود:</strong> سود نسبت به قیمت خرید؛ برای قیمت‌گذاری روی خرید استفاده می‌شود.</li>
+      <li><strong>حاشیه سود:</strong> سود نسبت به قیمت فروش؛ برای سنجش سوددهی کل فروش استفاده می‌شود.</li>
+      <li><strong>درصد تخفیف:</strong> بخشی از قیمت کالا که از مشتری گرفته نمی‌شود؛ قیمت نهایی همان قیمت پس از کسر تخفیف است.</li>
+    </ul>
+  </div>
+
+  <div class="card faq">
+    <h2>پرسش‌های متداول</h2>
+    <details>
+      <summary>درصد سود چطور محاسبه می‌شود؟</summary>
+      <p>سود را از تفریق قیمت فروش و قیمت خرید به دست آورید و بر قیمت خرید تقسیم کنید، بعد در ۱۰۰ ضرب کنید: درصد سود = (قیمت فروش − قیمت خرید) ÷ قیمت خرید × ۱۰۰. مثلاً خرید ۱۰۰٬۰۰۰ و فروش ۱۳۰٬۰۰۰ یعنی سود ۳۰٬۰۰۰ تومان و درصد سود ۳۰٪.</p>
+    </details>
+    <details>
+      <summary>سود ۲۰ درصد یعنی چقدر؟</summary>
+      <p>اگر منظورتان ۲۰٪ روی قیمت خرید باشد: قیمت فروش = قیمت خرید × ۱٫۲. مثلاً کالای ۱۰۰٬۰۰۰ تومانی با سود ۲۰٪ باید ۱۲۰٬۰۰۰ تومان فروخته شود و سود آن ۲۰٬۰۰۰ تومان است. اگر منظورتان حاشیه سود ۲۰٪ از قیمت فروش باشد، قیمت فروش ۱۲۵٬۰۰۰ تومان می‌شود؛ بخش «فرمول‌ها» همین صفحه را ببینید.</p>
+    </details>
+    <details>
+      <summary>قیمت بعد از تخفیف چطور حساب می‌شود؟</summary>
+      <p>قیمت نهایی = قیمت × (۱ − درصد تخفیف ÷ ۱۰۰). مثلاً کالای ۲۰۰٬۰۰۰ تومانی با ۲۵٪ تخفیف: ۲۰۰٬۰۰۰ × ۰٫۷۵ = ۱۵۰٬۰۰۰ تومان؛ مبلغ تخفیف ۵۰٬۰۰۰ تومان است.</p>
+    </details>
+    <details>
+      <summary>تفاوت درصد سود و حاشیه سود چیست؟</summary>
+      <p>درصد سود (مارک‌آپ) سود را بر قیمت خرید تقسیم می‌کند و حاشیه سود (مارجین) بر قیمت فروش. مثال: خرید ۸۰۰٬۰۰۰ و فروش ۱٬۰۰۰٬۰۰۰ یعنی سود ۲۰۰٬۰۰۰ تومان؛ درصد سود ۲۵٪ و حاشیه سود ۲۰٪. برای قیمت‌گذاری، درصد سود کاربرد دارد؛ برای سنجش سوددهی فروش، حاشیه سود.</p>
+    </details>
+    <details>
+      <summary>اگر قیمت فروش کمتر از قیمت خرید باشد چه می‌شود؟</summary>
+      <p>یعنی زیان کرده‌اید و این ابزار همان عدد را به‌عنوان زیان نشان می‌دهد. مثلاً خرید ۸۰٬۰۰۰ و فروش ۷۰٬۰۰۰ یعنی زیان ۱۰٬۰۰۰ تومان، برابر با ۱۲٫۵٪.</p>
+    </details>
+    <details>
+      <summary>چطور قیمت فروش را طوری بگذارم که حاشیه سودم ۲۰٪ باشد؟</summary>
+      <p>از فرمول قیمت فروش = قیمت خرید ÷ (۱ − حاشیه سود ÷ ۱۰۰) استفاده کنید. برای خرید ۱۰۰٬۰۰۰ تومانی با حاشیه سود ۲۰٪: ۱۰۰٬۰۰۰ ÷ ۰٫۸ = ۱۲۵٬۰۰۰ تومان.</p>
+    </details>
+    <details>
+      <summary>تخفیف ۵۰٪ و بعد ۲۰٪ یعنی ۷۰٪ تخفیف؟</summary>
+      <p>نه؛ تخفیف‌ها پشت سر هم اعمال می‌شوند، نه با هم جمع. کالای ۱۰۰٬۰۰۰ تومانی اول با ۵۰٪ تخفیف ۵۰٬۰۰۰ تومان می‌شود، بعد با ۲۰٪ تخفیف روی ۵۰٬۰۰۰ تومان، ۴۰٬۰۰۰ تومان می‌شود؛ یعنی در مجموع ۶۰٬۰۰۰ تومان، برابر با ۶۰٪ تخفیف.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>منابع و تاریخ بازبینی</h2>
+    <ul class="tight">
+      <li>فرمول‌های درصد سود، مارک‌آپ و حاشیه سود — مقاله «نحوه محاسبه سود فروش» (dorify.ir) و «روش محاسبه قیمت فروش با مثال» (nerax.ir) و «راهنمای قیمت‌گذاری محصول» (see5.net).</li>
+      <li>همه مثال‌های عددی این صفحه با همین فرمول‌ها محاسبه و بازبینی شده‌اند.</li>
+    </ul>
+    <p class="meta">آخرین بازبینی: ۱۰ آذر ۱۴۰۵</p>
+  </div>
+
+  <div class="card">
+    <h2>ابزارهای مرتبط</h2>
+    <div class="related">
+      <a href="loan-installment.html">محاسبه اقساط وام</a>
+      <a href="gold-price.html">محاسبه قیمت طلای ساخته‌شده</a>
+      <a href="percentage.html">محاسبه درصد</a>
+      <a href="vat.html">محاسبه مالیات بر ارزش افزوده</a>
+      <a href="invoice-maker.html">فاکتورساز فارسی</a>
+      <a href="deposit-interest.html">محاسبه سود سپرده بانکی</a>
+      <a href="index.html">همه ابزارها</a>
+    </div>
+  </div>
+
+  <footer>
+    دم‌دست — ابزار، قیمت و خبر؛ همه در یک‌جا<br>
+    ساخته‌شده توسط کوروش فرجی (KouroshLabs) ·
+    <a href="about.html">درباره ما</a> · <a href="contact.html">تماس</a> · <a href="privacy.html">حریم خصوصی</a><br>
+    <span style="font-size:12px">پردازش اطلاعات این ابزار در مرورگر شما انجام می‌شود و محتوای واردشده برای پردازش به سرور ارسال نمی‌شود.</span>
+  </footer>
+</div>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  function fmtPct(x) {
+    var s = (Math.round(x * 100) / 100).toString();
+    return faNum(s).replace('.', '٫');
+  }
+  function bindChips(cardEl, aEl, bEl, fmtB, calc) {
+    cardEl.querySelectorAll('.examples .chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        aEl.value = faMoney(parseFloat(chip.dataset.a));
+        bEl.value = fmtB(chip.dataset.b);
+        calc();
+      });
+    });
+  }
+  function bindCopyShare(copyId, shareId, getText) {
+    var lastText = '';
+    var copyBtn = document.getElementById(copyId);
+    var shareBtn = document.getElementById(shareId);
+    copyBtn.addEventListener('click', function () { if (lastText) copyText(lastText, this); });
+    shareBtn.addEventListener('click', function () { if (lastText) shareText(lastText, this); });
+    return function (t) { lastText = t; };
+  }
+
+  /* ---- 1) سود فروش ---- */
+  var buy1 = document.getElementById('buy1');
+  var sell1 = document.getElementById('sell1');
+  var out1 = document.getElementById('out1');
+  var table1 = document.getElementById('resultTable1');
+  var setText1 = bindCopyShare('copyBtn1', 'shareBtn1', null);
+  function calc1() {
+    var buy = parseFaNum(buy1.value);
+    var sell = parseFaNum(sell1.value);
+    if (!(buy > 0) || !(sell > 0)) {
+      out1.innerHTML = '<small>لطفاً قیمت خرید و قیمت فروش را (بیشتر از صفر) درست وارد کنید.</small>';
+      table1.hidden = true;
+      setText1('');
+      return;
+    }
+    var profit = sell - buy;
+    var label = profit >= 0 ? 'سود' : 'زیان';
+    var absProfit = Math.abs(profit);
+    var markup = profit / buy * 100;
+    var margin = profit / sell * 100;
+    out1.innerHTML = '<small>' + label + '</small><span class="big">' + faMoney(absProfit) + ' تومان · ' + fmtPct(Math.abs(markup)) + '٪</span>';
+    document.getElementById('rProfitLabel1').textContent = label;
+    document.getElementById('rProfit1').textContent = faMoney(absProfit) + ' تومان';
+    document.getElementById('rMarkup1').textContent = fmtPct(markup) + '٪';
+    document.getElementById('rMargin1').textContent = fmtPct(margin) + '٪';
+    document.getElementById('rBuy1').textContent = faMoney(buy) + ' تومان';
+    document.getElementById('rSell1').textContent = faMoney(sell) + ' تومان';
+    table1.hidden = false;
+    setText1('ماشین‌حساب سود فروش — قیمت خرید: ' + faMoney(buy) + ' تومان، قیمت فروش: ' + faMoney(sell) + ' تومان. ' + label + ': ' + faMoney(absProfit) + ' تومان، درصد سود: ' + fmtPct(markup) + '٪، حاشیه سود: ' + fmtPct(margin) + '٪. (دم‌دست)');
+  }
+  [buy1, sell1].forEach(function (el) { el.addEventListener('input', calc1); });
+  bindChips(buy1.closest('.card'), buy1, sell1, function (v) { return faMoney(parseFloat(v)); }, calc1);
+  calc1();
+
+  /* ---- 2) تخفیف ---- */
+  var price2 = document.getElementById('price2');
+  var off2 = document.getElementById('off2');
+  var out2 = document.getElementById('out2');
+  var table2 = document.getElementById('resultTable2');
+  var setText2 = bindCopyShare('copyBtn2', 'shareBtn2', null);
+  function calc2() {
+    var price = parseFaNum(price2.value);
+    var off = parseFaNum(off2.value);
+    if (!(price > 0) || isNaN(off) || off < 0 || off > 100) {
+      out2.innerHTML = '<small>لطفاً قیمت کالا (بیشتر از صفر) و درصد تخفیف (۰ تا ۱۰۰) را درست وارد کنید.</small>';
+      table2.hidden = true;
+      setText2('');
+      return;
+    }
+    var saved = price * off / 100;
+    var finalPrice = price - saved;
+    out2.innerHTML = '<small>قیمت نهایی</small><span class="big">' + faMoney(finalPrice) + ' تومان</span>';
+    document.getElementById('rFinal2').textContent = faMoney(finalPrice) + ' تومان';
+    document.getElementById('rSaved2').textContent = faMoney(saved) + ' تومان';
+    document.getElementById('rPrice2').textContent = faMoney(price) + ' تومان';
+    document.getElementById('rOff2').textContent = fmtPct(off) + '٪';
+    table2.hidden = false;
+    setText2('محاسبه تخفیف — قیمت کالا: ' + faMoney(price) + ' تومان، تخفیف: ' + fmtPct(off) + '٪. قیمت نهایی: ' + faMoney(finalPrice) + ' تومان، مبلغ تخفیف: ' + faMoney(saved) + ' تومان. (دم‌دست)');
+  }
+  [price2, off2].forEach(function (el) { el.addEventListener('input', calc2); });
+  bindChips(price2.closest('.card'), price2, off2, faNum, calc2);
+  calc2();
+
+  /* ---- 3) قیمت فروش با سود دلخواه ---- */
+  var cost3 = document.getElementById('cost3');
+  var pct3 = document.getElementById('pct3');
+  var out3 = document.getElementById('out3');
+  var table3 = document.getElementById('resultTable3');
+  var setText3 = bindCopyShare('copyBtn3', 'shareBtn3', null);
+  function calc3() {
+    var cost = parseFaNum(cost3.value);
+    var pct = parseFaNum(pct3.value);
+    if (!(cost > 0) || isNaN(pct) || pct < 0 || pct > 1000) {
+      out3.innerHTML = '<small>لطفاً قیمت خرید (بیشتر از صفر) و درصد سود (صفر یا بیشتر) را درست وارد کنید.</small>';
+      table3.hidden = true;
+      setText3('');
+      return;
+    }
+    var profit = cost * pct / 100;
+    var sell = cost + profit;
+    out3.innerHTML = '<small>قیمت فروش</small><span class="big">' + faMoney(sell) + ' تومان</span>';
+    document.getElementById('rSell3').textContent = faMoney(sell) + ' تومان';
+    document.getElementById('rProfit3').textContent = faMoney(profit) + ' تومان';
+    document.getElementById('rCost3').textContent = faMoney(cost) + ' تومان';
+    document.getElementById('rPct3').textContent = fmtPct(pct) + '٪';
+    table3.hidden = false;
+    setText3('قیمت فروش با سود دلخواه — قیمت خرید: ' + faMoney(cost) + ' تومان، درصد سود: ' + fmtPct(pct) + '٪. قیمت فروش: ' + faMoney(sell) + ' تومان، مبلغ سود: ' + faMoney(profit) + ' تومان. (دم‌دست)');
+  }
+  [cost3, pct3].forEach(function (el) { el.addEventListener('input', calc3); });
+  bindChips(cost3.closest('.card'), cost3, pct3, faNum, calc3);
+  calc3();
+})();
+</script>
+</body>
+</html>
