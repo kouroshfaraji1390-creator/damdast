@@ -114,3 +114,46 @@ function todayJalaali() {
   var n = new Date();
   return toJalaali(n.getFullYear(), n.getMonth() + 1, n.getDate());
 }
+
+/* ---- Occasions (verified 1406 list in assets/occasions1406.js) ----
+   Matched by Shamsi month/day, so the same month/day works in neighbouring
+   years; lunar occasions may shift ~1 day with moon sighting.
+   occasionToday(jm, jd) -> array of today's occasions, or null when the
+   data file is not loaded. nextOccasion(jy, jm, jd) -> the next upcoming
+   occasion { t, h, jm, jd, inDays }, or null. occasionLine() returns the
+   one-line Persian text for "today": today's occasion(s), else the next. */
+function occasionToday(jm, jd) {
+  if (typeof OCCASIONS_1406 === 'undefined') return null;
+  var list = OCCASIONS_1406[jm] || [];
+  return list.filter(function (o) { return o.d === jd; });
+}
+function _occasionDayOfYear(jy, jm, jd) {
+  return j2d(jy, jm, jd) - j2d(jy, 1, 1) + 1;
+}
+function nextOccasion(jy, jm, jd) {
+  if (typeof OCCASIONS_1406 === 'undefined') return null;
+  var yearLen = isLeapJalaaliYear(jy) ? 366 : 365;
+  var todayDoy = _occasionDayOfYear(jy, jm, jd);
+  var best = null, bestIn = 1e9, m, i, list, o, doy, inDays;
+  for (m = 1; m <= 12; m++) {
+    list = OCCASIONS_1406[m] || [];
+    for (i = 0; i < list.length; i++) {
+      o = list[i];
+      doy = _occasionDayOfYear(jy, m, o.d);
+      inDays = doy - todayDoy;
+      if (inDays <= 0) inDays += yearLen; /* already passed this year -> next year */
+      if (inDays < bestIn) { bestIn = inDays; best = { t: o.t, h: !!o.h, jm: m, jd: o.d, inDays: inDays }; }
+    }
+  }
+  return best;
+}
+function occasionLine(jy, jm, jd) {
+  var today = occasionToday(jm, jd);
+  if (today === null) return null;
+  if (today.length) {
+    return { kind: 'today', text: today.map(function (o) { return o.t + (o.h ? ' (تعطیل رسمی)' : ''); }).join(' — ') };
+  }
+  var nx = nextOccasion(jy, jm, jd);
+  if (!nx) return { kind: 'none', text: '' };
+  return { kind: 'next', text: nx.t + (nx.h ? ' (تعطیل رسمی)' : '') + ' — ' + faNum(nx.jd) + ' ' + J_MONTHS[nx.jm - 1] + ' (' + faNum(nx.inDays) + ' روز دیگر)' };
+}
