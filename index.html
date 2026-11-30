@@ -50,118 +50,96 @@
     <p class="price-meta" id="priceMeta"></p>
   </section>
 
-  <!-- (3) Most-used tools -->
-  <section id="popular" aria-label="ابزارهای پرکاربرد">
-    <div class="section-head"><h2>ابزارهای پرکاربرد</h2></div>
-    <div class="grid" id="popularGrid">
-      <a class="tool-card gold" href="loan-installment.html" data-keywords="وام اقساط محاسبه وام اقساط ماهانه سود وام بانکی">
-        <span class="icon">🏦</span><h3>محاسبه اقساط وام</h3><p>قسط ماهانه، سود کل و مبلغ نهایی وام</p>
-      </a>
-      <a class="tool-card gold" href="gold-price.html" data-keywords="طلا قیمت طلا طلای ساخته شده اجرت ساخت طلا 18 عیار مظنه">
-        <span class="icon">💍</span><h3>محاسبه قیمت طلای ساخته‌شده</h3><p>قیمت طلا با اجرت، سود و مالیات</p>
-      </a>
-      <a class="tool-card gold" href="coin-bubble.html" data-keywords="سکه حباب سکه حباب امامی بهار آزادی ارزش ذاتی سکه">
-        <span class="icon">🪙</span><h3>حباب سکه</h3><p>ارزش ذاتی سکه و میزان حباب آن</p>
-      </a>
-      <a class="tool-card" href="date-converter.html" data-keywords="تاریخ مبدل تاریخ شمسی میلادی تبدیل تاریخ سن فاصله تاریخ تقویم">
-        <span class="icon">📅</span><h3>مبدل تاریخ شمسی و میلادی</h3><p>تبدیل تاریخ، محاسبه سن و فاصله دو تاریخ</p>
-      </a>
-    </div>
-  </section>
-
   <!-- (5) Full tool categories -->
   <section id="tools" aria-label="همه ابزارها">
-    <div class="section-head"><h2>همه ابزارها و تبدیل‌ها</h2></div>
+    <div class="section-head"><h2>همه ابزارها</h2></div>
     <div class="cat-chips" id="catChips" role="group" aria-label="دسته‌بندی ابزارها">
       <button type="button" class="cat-chip active" data-cat="all">همه</button>
-      <button type="button" class="cat-chip" data-cat="finance">💰 مالی و قیمت</button>
+      <button type="button" class="cat-chip" data-cat="calc">🧮 ماشین‌حساب همه‌کاره</button>
+      <button type="button" class="cat-chip" data-cat="finance">💰 قیمت و مالی</button>
       <button type="button" class="cat-chip" data-cat="calendar">📅 تقویم و تاریخ</button>
-      <button type="button" class="cat-chip" data-cat="convert">🔄 تبدیل‌ها</button>
-      <button type="button" class="cat-chip" data-cat="cooking">🍳 آشپزی</button>
       <button type="button" class="cat-chip" data-cat="text">📝 متن و فایل</button>
       <button type="button" class="cat-chip" data-cat="offline">⚡ آفلاین و سریع</button>
     </div>
     <p class="no-results" id="noResults">ابزاری با این عبارت پیدا نشد — عبارت دیگری را امتحان کنید.</p>
 
-    <div class="cat-title cat-finance" data-cat="finance">💰 مالی و قیمت</div>
-    <div class="grid tool-list">
-      <a class="tool-card gold" href="loan-installment.html" data-keywords="وام اقساط محاسبه وام اقساط ماهانه سود وام بانکی"><span class="icon">🏦</span><h3>محاسبه اقساط وام</h3><p>قسط ماهانه، سود کل و مبلغ نهایی وام</p></a>
-      <a class="tool-card gold" href="gold-price.html" data-keywords="طلا قیمت طلا طلای ساخته شده اجرت ساخت طلا 18 عیار مظنه"><span class="icon">💍</span><h3>محاسبه قیمت طلای ساخته‌شده</h3><p>قیمت طلا با اجرت، سود و مالیات</p></a>
-      <a class="tool-card gold" href="coin-bubble.html" data-keywords="سکه حباب سکه حباب امامی بهار آزادی ارزش ذاتی سکه"><span class="icon">🪙</span><h3>حباب سکه</h3><p>ارزش ذاتی سکه و میزان حباب آن</p></a>
-      <a class="tool-card" href="mehrieh.html" data-keywords="مهریه محاسبه مهریه مهریه به نرخ روز سکه مهریه شاخص بانک مرکزی"><span class="icon">⚖️</span><h3>محاسبه مهریه</h3><p>مهریه سکه‌ای و مهریه نقدی به نرخ روز</p></a>
-      <a class="tool-card" href="inheritance.html" data-keywords="ارث محاسبه ارث تقسیم ارث سهم الارث ورثه قانون مدنی"><span class="icon">📜</span><h3>محاسبه ارث</h3><p>سهم همسر و فرزندان از ترکه</p></a>
-      <a class="tool-card gold" href="deposit-interest.html" data-keywords="سپرده سود سپرده سود بانکی سود ساده سود مرکب سپرده گذاری"><span class="icon">💰</span><h3>محاسبه سود سپرده بانکی</h3><p>سود ساده و مرکب سپرده، مبلغ نهایی</p></a>
-      <a class="tool-card gold" href="rent-deposit.html" data-keywords="رهن اجاره تبدیل رهن به اجاره رهن کامل اجاره ماهانه صدی سه ودیعه پول پیش"><span class="icon">🏠</span><h3>محاسبه رهن و اجاره</h3><p>تبدیل رهن به اجاره و برعکس، حالت ترکیبی</p></a>
-      <a class="tool-card gold" href="vat.html" data-keywords="مالیات مالیات بر ارزش افزوده ارزش افزوده نرخ مالیات 10 درصد فاکتور"><span class="icon">🧾</span><h3>محاسبه مالیات بر ارزش افزوده</h3><p>مالیات ۱۰٪ سال ۱۴۰۵؛ با مالیات و بدون مالیات</p></a>
-      <a class="tool-card gold" href="percentage.html" data-keywords="درصد محاسبه درصد چند درصد افزایش کاهش تخفیف نسبت"><span class="icon">٪</span><h3>محاسبه درصد</h3><p>درصد یک عدد، نسبت دو عدد و تغییر درصدی</p></a>
-      <a class="tool-card gold" href="salary-tax.html" data-keywords="حقوق مالیات حقوق مالیات 1405 معافیت 40 میلیون پلکانی بیمه تامین اجتماعی فیش حقوقی"><span class="icon">💼</span><h3>محاسبه حقوق و مالیات ۱۴۰۵</h3><p>جدول پلکانی، معافیت ۴۰ میلیونی و بیمه</p></a>
-      <a class="tool-card" href="khoms-zakat.html" data-keywords="خمس زکات خمس 20 درصد نصاب زکات 85 گرم طلا سهم امام سهم سادات"><span class="icon">🕌</span><h3>محاسبه خمس و زکات</h3><p>خمس مازاد درآمد و زکات نقدین با نصاب طلا</p></a>
+    <div class="hub hub-calc">
+      <div class="cat-title cat-calc" data-cat="calc">🧮 ماشین‌حساب همه‌کاره</div>
+      <p class="hub-sub">همه محاسبه‌ها و تبدیل‌ها در یک‌جا — ماشین‌حساب، تبدیل واحد، تاریخ، عدد و درصد</p>
+      <div class="grid tool-list">
+        <a class="tool-card" href="calculator.html" data-keywords="ماشین حساب حساب جمع تفریق ضرب تقسیم درصد حافظه"><span class="icon">🧮</span><h3>ماشین‌حساب</h3><p>جمع، تفریق، ضرب، تقسیم، درصد و حافظه</p></a>
+        <a class="tool-card" href="unit-converter.html" data-keywords="تبدیل واحد طول وزن دما حجم متر کیلومتر کیلوگرم پوند سلسیوس فارنهایت لیتر فنجان"><span class="icon">📐</span><h3>تبدیل واحد</h3><p>طول، وزن، دما و حجم</p></a>
+        <a class="tool-card" href="cooking-units.html" data-keywords="آشپزی پیمانه به گرم قاشق به گرم تبدیل پیمانه آرد شکر برنج روغن کره شیر"><span class="icon">🍳</span><h3>تبدیل واحد آشپزی</h3><p>پیمانه و قاشق به گرم برای آرد، شکر، برنج و…</p></a>
+        <a class="tool-card" href="date-converter.html" data-keywords="تاریخ مبدل تاریخ شمسی میلادی تبدیل تاریخ سن فاصله تاریخ تقویم"><span class="icon">📅</span><h3>مبدل تاریخ شمسی و میلادی</h3><p>تبدیل تاریخ، محاسبه سن و فاصله دو تاریخ</p></a>
+        <a class="tool-card" href="digit-converter.html" data-keywords="اعداد فارسی انگلیسی تبدیل عدد 123 ارقام فارسی به انگلیسی"><span class="icon">🔁</span><h3>تبدیل اعداد فارسی و انگلیسی</h3><p>۱۲۳ ↔ 123 در متن کامل</p></a>
+        <a class="tool-card" href="number-to-words.html" data-keywords="عدد به حروف عدد حروف فارسی فاکتور چک تبدیل عدد"><span class="icon">🔢</span><h3>عدد به حروف فارسی</h3><p>برای فاکتور، چک و قرارداد</p></a>
+        <a class="tool-card gold" href="percentage.html" data-keywords="درصد محاسبه درصد چند درصد افزایش کاهش تخفیف نسبت"><span class="icon">٪</span><h3>محاسبه درصد</h3><p>درصد یک عدد، نسبت دو عدد و تغییر درصدی</p></a>
+        <a class="tool-card" href="age-calculator.html" data-keywords="سن محاسبه سن تاریخ تولد سال ماه روز چند سالمه تولد"><span class="icon">🎂</span><h3>محاسبه دقیق سن</h3><p>سن به سال، ماه و روز — شمسی و میلادی</p></a>
+      </div>
     </div>
 
-    <div class="cat-title cat-calendar" data-cat="calendar">📅 تقویم و تاریخ</div>
-    <div class="grid tool-list">
-      <a class="tool-card" href="today.html" data-keywords="تاریخ امروز امروز چندمه تاریخ شمسی میلادی قمری روز هفته"><span class="icon">🗓️</span><h3>تاریخ امروز</h3><p>تاریخ شمسی، میلادی و قمری امروز با روز هفته</p></a>
-      <a class="tool-card" href="calendar-1406.html" data-keywords="تقویم 1406 تقویم سال ۱۴۰۶ تعطیلات رسمی مناسبت‌ها ماه"><span class="icon">📆</span><h3>تقویم ۱۴۰۶</h3><p>تقویم سال ۱۴۰۶ با تعطیلات رسمی و مناسبت‌ها</p></a>
-      <a class="tool-card" href="occasions.html" data-keywords="مناسبت‌ها مناسبت ملی مذهبی عید فطر عید قربان عاشورا شب یلدا چهارشنبه سوری"><span class="icon">🎉</span><h3>مناسبت‌های ۱۴۰۶</h3><p>مناسبت‌های ملی، مذهبی و فصلی سال ۱۴۰۶</p></a>
-      <a class="tool-card" href="prayer-times.html" data-keywords="اوقات شرعی اذان صبح ظهر مغرب عشاء نماز طلوع آفتاب"><span class="icon">🕌</span><h3>اوقات شرعی</h3><p>اذان صبح، ظهر، مغرب و عشاء شهرهای ایران</p></a>
-      <a class="tool-card" href="age-calculator.html" data-keywords="سن محاسبه سن تاریخ تولد سال ماه روز چند سالمه تولد"><span class="icon">🎂</span><h3>محاسبه دقیق سن</h3><p>سن به سال، ماه و روز — شمسی و میلادی</p></a>
+    <div class="hub hub-finance">
+      <div class="cat-title cat-finance" data-cat="finance">💰 قیمت و مالی</div>
+      <p class="hub-sub">وام، طلا، سکه، مالیات و همه حساب‌های پول — با قیمت روز</p>
+      <div class="grid tool-list">
+        <a class="tool-card gold" href="loan-installment.html" data-keywords="وام اقساط محاسبه وام اقساط ماهانه سود وام بانکی"><span class="icon">🏦</span><h3>محاسبه اقساط وام</h3><p>قسط ماهانه، سود کل و مبلغ نهایی وام</p></a>
+        <a class="tool-card gold" href="gold-price.html" data-keywords="طلا قیمت طلا طلای ساخته شده اجرت ساخت طلا 18 عیار مظنه"><span class="icon">💍</span><h3>محاسبه قیمت طلای ساخته‌شده</h3><p>قیمت طلا با اجرت، سود و مالیات</p></a>
+        <a class="tool-card gold" href="coin-bubble.html" data-keywords="سکه حباب سکه حباب امامی بهار آزادی ارزش ذاتی سکه"><span class="icon">🪙</span><h3>حباب سکه</h3><p>ارزش ذاتی سکه و میزان حباب آن</p></a>
+        <a class="tool-card" href="mehrieh.html" data-keywords="مهریه محاسبه مهریه مهریه به نرخ روز سکه مهریه شاخص بانک مرکزی"><span class="icon">⚖️</span><h3>محاسبه مهریه</h3><p>مهریه سکه‌ای و مهریه نقدی به نرخ روز</p></a>
+        <a class="tool-card" href="inheritance.html" data-keywords="ارث محاسبه ارث تقسیم ارث سهم الارث ورثه قانون مدنی"><span class="icon">📜</span><h3>محاسبه ارث</h3><p>سهم همسر و فرزندان از ترکه</p></a>
+        <a class="tool-card gold" href="deposit-interest.html" data-keywords="سپرده سود سپرده سود بانکی سود ساده سود مرکب سپرده گذاری"><span class="icon">💰</span><h3>محاسبه سود سپرده بانکی</h3><p>سود ساده و مرکب سپرده، مبلغ نهایی</p></a>
+        <a class="tool-card gold" href="rent-deposit.html" data-keywords="رهن اجاره تبدیل رهن به اجاره رهن کامل اجاره ماهانه صدی سه ودیعه پول پیش"><span class="icon">🏠</span><h3>محاسبه رهن و اجاره</h3><p>تبدیل رهن به اجاره و برعکس، حالت ترکیبی</p></a>
+        <a class="tool-card gold" href="vat.html" data-keywords="مالیات مالیات بر ارزش افزوده ارزش افزوده نرخ مالیات 10 درصد فاکتور"><span class="icon">🧾</span><h3>محاسبه مالیات بر ارزش افزوده</h3><p>مالیات ۱۰٪ سال ۱۴۰۵؛ با مالیات و بدون مالیات</p></a>
+        <a class="tool-card gold" href="salary-tax.html" data-keywords="حقوق مالیات حقوق مالیات 1405 معافیت 40 میلیون پلکانی بیمه تامین اجتماعی فیش حقوقی"><span class="icon">💼</span><h3>محاسبه حقوق و مالیات ۱۴۰۵</h3><p>جدول پلکانی، معافیت ۴۰ میلیونی و بیمه</p></a>
+        <a class="tool-card" href="khoms-zakat.html" data-keywords="خمس زکات خمس 20 درصد نصاب زکات 85 گرم طلا سهم امام سهم سادات"><span class="icon">🕌</span><h3>محاسبه خمس و زکات</h3><p>خمس مازاد درآمد و زکات نقدین با نصاب طلا</p></a>
+        <a class="tool-card" href="invoice-maker.html" data-keywords="فاکتور فاکتورساز فاکتور فروش مبلغ به حروف چاپ فاکتور صورتحساب"><span class="icon">🧾</span><h3>فاکتورساز فارسی</h3><p>فاکتور فروش با مبلغ به حروف و چاپ A4</p></a>
+      </div>
     </div>
 
-    <div class="cat-title cat-convert" data-cat="convert">🔄 تبدیل‌ها</div>
-    <div class="grid tool-list">
-      <a class="tool-card" href="date-converter.html" data-keywords="تاریخ مبدل تاریخ شمسی میلادی تبدیل تاریخ سن فاصله تاریخ تقویم"><span class="icon">📅</span><h3>مبدل تاریخ شمسی و میلادی</h3><p>تبدیل تاریخ، محاسبه سن و فاصله دو تاریخ</p></a>
-      <a class="tool-card" href="number-to-words.html" data-keywords="عدد به حروف عدد حروف فارسی فاکتور چک تبدیل عدد"><span class="icon">🔢</span><h3>عدد به حروف فارسی</h3><p>برای فاکتور، چک و قرارداد</p></a>
+    <div class="hub hub-calendar">
+      <div class="cat-title cat-calendar" data-cat="calendar">📅 تقویم و تاریخ</div>
+      <p class="hub-sub">تاریخ امروز، تقویم سال و اوقات شرعی</p>
+      <div class="grid tool-list">
+        <a class="tool-card" href="today.html" data-keywords="تاریخ امروز امروز چندمه تاریخ شمسی میلادی قمری روز هفته"><span class="icon">🗓️</span><h3>تاریخ امروز</h3><p>تاریخ شمسی، میلادی و قمری امروز با روز هفته</p></a>
+        <a class="tool-card" href="calendar-1406.html" data-keywords="تقویم 1406 تقویم سال ۱۴۰۶ تعطیلات رسمی مناسبت‌ها ماه"><span class="icon">📆</span><h3>تقویم ۱۴۰۶</h3><p>تقویم سال ۱۴۰۶ با تعطیلات رسمی و مناسبت‌ها</p></a>
+        <a class="tool-card" href="occasions.html" data-keywords="مناسبت‌ها مناسبت ملی مذهبی عید فطر عید قربان عاشورا شب یلدا چهارشنبه سوری"><span class="icon">🎉</span><h3>مناسبت‌های ۱۴۰۶</h3><p>مناسبت‌های ملی، مذهبی و فصلی سال ۱۴۰۶</p></a>
+        <a class="tool-card" href="prayer-times.html" data-keywords="اوقات شرعی اذان صبح ظهر مغرب عشاء نماز طلوع آفتاب"><span class="icon">🕌</span><h3>اوقات شرعی</h3><p>اذان صبح، ظهر، مغرب و عشاء شهرهای ایران</p></a>
+      </div>
     </div>
 
-    <div class="cat-title cat-cooking" data-cat="cooking">🍳 آشپزی</div>
-    <div class="grid tool-list">
-      <a class="tool-card" href="cooking-units.html" data-keywords="آشپزی پیمانه به گرم قاشق به گرم تبدیل پیمانه آرد شکر برنج روغن کره شیر"><span class="icon">🍳</span><h3>تبدیل واحد آشپزی</h3><p>پیمانه و قاشق به گرم برای آرد، شکر، برنج و…</p></a>
+    <div class="hub hub-text">
+      <div class="cat-title cat-text" data-cat="text">📝 متن و فایل</div>
+      <p class="hub-sub">ابزارهای متن، شمارش و کد</p>
+      <div class="grid tool-list">
+        <a class="tool-card" href="word-counter.html" data-keywords="شمارش کلمات شمارش کاراکتر تعداد کلمات متن فارسی شمارنده کلمه جمله پاراگراف"><span class="icon">🔤</span><h3>شمارش کلمات متن فارسی</h3><p>کلمات، نویسه‌ها، جملات و زمان خواندن</p></a>
+        <a class="tool-card" href="qr-generator.html" data-keywords="کد QR ساخت QR کیو آر کد لینک بارکد دانلود PNG"><span class="icon">🔳</span><h3>ساخت کد QR</h3><p>برای لینک، متن فارسی، شماره تماس و ایمیل</p></a>
+        <a class="tool-card" href="persian-text-fixer.html" data-keywords="اصلاح متن فارسی نیم‌فاصله یکسان‌سازی نگارش غلط‌یابی حروف عربی فاصله‌گذاری"><span class="icon">✍️</span><h3>اصلاح نگارشی متن فارسی</h3><p>نیم‌فاصله، حروف عربی و فاصله‌گذاری</p></a>
+      </div>
     </div>
 
-    <div class="cat-title cat-text" data-cat="text">📝 متن و فایل</div>
-    <div class="grid tool-list">
-      <a class="tool-card" href="word-counter.html" data-keywords="شمارش کلمات شمارش کاراکتر تعداد کلمات متن فارسی شمارنده کلمه جمله پاراگراف"><span class="icon">🔤</span><h3>شمارش کلمات متن فارسی</h3><p>کلمات، نویسه‌ها، جملات و زمان خواندن</p></a>
-      <a class="tool-card" href="digit-converter.html" data-keywords="اعداد فارسی انگلیسی تبدیل عدد 123 ارقام فارسی به انگلیسی"><span class="icon">🔁</span><h3>تبدیل اعداد فارسی و انگلیسی</h3><p>۱۲۳ ↔ 123 در متن کامل</p></a>
-      <a class="tool-card" href="qr-generator.html" data-keywords="کد QR ساخت QR کیو آر کد لینک بارکد دانلود PNG"><span class="icon">🔳</span><h3>ساخت کد QR</h3><p>برای لینک، متن فارسی، شماره تماس و ایمیل</p></a>
-      <a class="tool-card" href="invoice-maker.html" data-keywords="فاکتور فاکتورساز فاکتور فروش مبلغ به حروف چاپ فاکتور صورتحساب"><span class="icon">🧾</span><h3>فاکتورساز فارسی</h3><p>فاکتور فروش با مبلغ به حروف و چاپ A4</p></a>
-      <a class="tool-card" href="persian-text-fixer.html" data-keywords="اصلاح متن فارسی نیم‌فاصله یکسان‌سازی نگارش غلط‌یابی حروف عربی فاصله‌گذاری"><span class="icon">✍️</span><h3>اصلاح نگارشی متن فارسی</h3><p>نیم‌فاصله، حروف عربی و فاصله‌گذاری</p></a>
-    </div>
-
-    <div class="cat-title cat-offline" data-cat="offline">⚡ آفلاین و سریع</div>
-    <div class="grid tool-list">
-      <a class="tool-card" href="translator.html" data-keywords="مترجم ترجمه انگلیسی فارسی هوش مصنوعی رسمی غیررسمی عامیانه معنی کلمه جمله"><span class="icon">🌐</span><h3>مترجم هوش مصنوعی</h3><p>جمله در چهار لحن؛ واژه با معنی و مثال</p></a>
-      <a class="tool-card" href="calculator.html" data-keywords="ماشین حساب حساب جمع تفریق ضرب تقسیم درصد حافظه"><span class="icon">🧮</span><h3>ماشین‌حساب</h3><p>جمع، تفریق، ضرب، تقسیم، درصد و حافظه</p></a>
-      <a class="tool-card" href="stopwatch.html" data-keywords="کرونومتر تایمر شمارش معکوس ثبت دور زمان سنج پومودورو"><span class="icon">⏱️</span><h3>کرونومتر و تایمر</h3><p>کرونومتر با ثبت دور + تایمر شمارش معکوس</p></a>
-      <a class="tool-card" href="unit-converter.html" data-keywords="تبدیل واحد طول وزن دما حجم متر کیلومتر کیلوگرم پوند سلسیوس فارنهایت لیتر فنجان"><span class="icon">📐</span><h3>تبدیل واحد</h3><p>طول، وزن، دما و حجم</p></a>
-      <a class="tool-card" href="password-generator.html" data-keywords="رمز عبور پسورد امن تصادفی قوی ساخت رمز"><span class="icon">🔐</span><h3>تولید رمز عبور امن</h3><p>رمز تصادفی قوی با نمایش قدرت</p></a>
-      <a class="tool-card" href="notepad.html" data-keywords="یادداشت دفترچه ذخیره خودکار دانلود متن نوت"><span class="icon">📝</span><h3>یادداشت سریع</h3><p>با ذخیره خودکار در مرورگر و دانلود فایل</p></a>
-      <a class="tool-card" href="random.html" data-keywords="تاس سکه شیر خط عدد تصادفی قرعه کشی شانس برنده"><span class="icon">🎲</span><h3>تاس، سکه و قرعه‌کشی</h3><p>تاس، شیر یا خط، عدد تصادفی و قرعه‌کشی</p></a>
+    <div class="hub hub-offline">
+      <div class="cat-title cat-offline" data-cat="offline">⚡ آفلاین و سریع</div>
+      <p class="hub-sub">سریع، بدون اینترنت و بدون ثبت‌نام</p>
+      <div class="grid tool-list">
+        <a class="tool-card" href="translator.html" data-keywords="مترجم ترجمه انگلیسی فارسی هوش مصنوعی رسمی غیررسمی عامیانه معنی کلمه جمله"><span class="icon">🌐</span><h3>مترجم هوش مصنوعی</h3><p>جمله در چهار لحن؛ واژه با معنی و مثال</p></a>
+        <a class="tool-card" href="stopwatch.html" data-keywords="کرونومتر تایمر شمارش معکوس ثبت دور زمان سنج پومودورو"><span class="icon">⏱️</span><h3>کرونومتر و تایمر</h3><p>کرونومتر با ثبت دور + تایمر شمارش معکوس</p></a>
+        <a class="tool-card" href="password-generator.html" data-keywords="رمز عبور پسورد امن تصادفی قوی ساخت رمز"><span class="icon">🔐</span><h3>تولید رمز عبور امن</h3><p>رمز تصادفی قوی با نمایش قدرت</p></a>
+        <a class="tool-card" href="notepad.html" data-keywords="یادداشت دفترچه ذخیره خودکار دانلود متن نوت"><span class="icon">📝</span><h3>یادداشت سریع</h3><p>با ذخیره خودکار در مرورگر و دانلود فایل</p></a>
+        <a class="tool-card" href="random.html" data-keywords="تاس سکه شیر خط عدد تصادفی قرعه کشی شانس برنده"><span class="icon">🎲</span><h3>تاس، سکه و قرعه‌کشی</h3><p>تاس، شیر یا خط، عدد تصادفی و قرعه‌کشی</p></a>
+      </div>
     </div>
   </section>
 
-  <!-- (6) Calendar / daily services -->
-  <section id="calendar" aria-label="تقویم و خدمات روزمره">
-    <div class="section-head"><h2>تقویم و خدمات روزمره</h2></div>
-    <div class="card today-box">
-      <p style="margin-bottom:2px;color:var(--muted)">امروز</p>
-      <p class="big-date" id="todayJalali">—</p>
-      <p class="meta" id="todayGregorian"></p>
-      <p class="occ-line" id="calendarOccasion"></p>
-      <div class="related" style="justify-content:center">
-        <a href="today.html">تاریخ امروز</a>
-        <a href="calendar-1406.html">تقویم ۱۴۰۶</a>
-        <a href="occasions.html">مناسبت‌ها</a>
-        <a href="prayer-times.html">اوقات شرعی</a>
-      </div>
-      <p style="font-size:13px;color:var(--muted);margin-top:10px">اوقات شرعی شهرها:
-        <a href="prayer-tehran.html">تهران</a> ·
-        <a href="prayer-mashhad.html">مشهد</a> ·
-        <a href="prayer-isfahan.html">اصفهان</a> ·
-        <a href="prayer-shiraz.html">شیراز</a> ·
-        <a href="prayer-tabriz.html">تبریز</a> ·
-        <a href="prayer-qom.html">قم</a>
-      </p>
-    </div>
+  <!-- (6) Prayer-times cities -->
+  <section id="cities" aria-label="اوقات شرعی شهرها">
+    <p style="font-size:13px;color:var(--muted)">اوقات شرعی شهرها:
+      <a href="prayer-tehran.html">تهران</a> ·
+      <a href="prayer-mashhad.html">مشهد</a> ·
+      <a href="prayer-isfahan.html">اصفهان</a> ·
+      <a href="prayer-shiraz.html">شیراز</a> ·
+      <a href="prayer-tabriz.html">تبریز</a> ·
+      <a href="prayer-qom.html">قم</a>
+    </p>
   </section>
 
   <!-- (7) Guides -->
@@ -203,11 +181,7 @@
   var t = todayJalaali();
   var n = new Date();
   var wd = weekdayFa(n.getFullYear(), n.getMonth() + 1, n.getDate());
-  document.getElementById('todayJalali').textContent =
-    wd + '، ' + faNum(t.jd) + ' ' + J_MONTHS[t.jm - 1] + ' ' + faNum(t.jy);
-  document.getElementById('todayGregorian').textContent =
-    faNum(n.getDate()) + ' ' + G_MONTHS[n.getMonth()] + ' ' + faNum(n.getFullYear()) + ' میلادی';
-  // Today strip (top) + calendar section: date and occasion
+  // Today strip (top): date and occasion
   var stripDate = document.getElementById('stripDate');
   if (stripDate) {
     stripDate.textContent = wd + '، ' + faNum(t.jd) + ' ' + J_MONTHS[t.jm - 1] + ' ' + faNum(t.jy);
@@ -219,8 +193,6 @@
     else if (occ && occ.kind === 'next') occText = '📅 مناسبت بعدی: ' + occ.text;
     var stripOcc = document.getElementById('stripOccasion');
     if (stripOcc) { stripOcc.textContent = occText; if (!occText) stripOcc.style.display = 'none'; }
-    var calOcc = document.getElementById('calendarOccasion');
-    if (calOcc) { calOcc.textContent = occText; if (!occText) calOcc.style.display = 'none'; }
   }
 })();
 
@@ -231,11 +203,10 @@
   var noResults = document.getElementById('noResults');
   var titles = Array.prototype.slice.call(document.querySelectorAll('#tools .cat-title'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('#catChips .cat-chip'));
-  var popular = document.getElementById('popular');
   var activeCat = 'all';
   // Tag every tool card with its category (from its section title).
   titles.forEach(function (t) {
-    var grid = t.nextElementSibling;
+    var grid = t.parentElement.querySelector('.tool-list');
     if (!grid) return;
     Array.prototype.forEach.call(grid.querySelectorAll('.tool-card'), function (c) { c.dataset.cat = t.dataset.cat; });
   });
@@ -251,14 +222,15 @@
     });
     noResults.style.display = shown === 0 ? 'block' : 'none';
     titles.forEach(function (t) {
-      var next = t.nextElementSibling;
-      var anyVisible = next && Array.prototype.some.call(next.querySelectorAll('.tool-card'), function (c) { return c.style.display !== 'none'; });
+      var grid = t.parentElement.querySelector('.tool-list');
+      var anyVisible = grid && Array.prototype.some.call(grid.querySelectorAll('.tool-card'), function (c) { return c.style.display !== 'none'; });
       t.style.display = anyVisible ? '' : 'none';
-      if (next) next.style.display = anyVisible ? '' : 'none';
+      if (grid) grid.style.display = anyVisible ? '' : 'none';
+      var hub = t.closest('.hub');
+      if (hub) hub.style.display = anyVisible ? '' : 'none';
+      var sub = t.parentElement.querySelector('.hub-sub');
+      if (sub) sub.style.display = anyVisible ? '' : 'none';
     });
-    document.getElementById('popularGrid').style.display = q ? 'none' : '';
-    document.querySelector('#popular .section-head').style.display = q ? 'none' : '';
-    popular.style.display = (q || activeCat !== 'all') ? 'none' : '';
   }
   input.addEventListener('input', filter);
   document.getElementById('searchBtn').addEventListener('click', function () {
