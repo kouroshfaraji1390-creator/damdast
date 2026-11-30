@@ -33,6 +33,15 @@
 
 <div class="wrap">
 
+  <!-- Today strip: date + occasion -->
+  <div class="today-strip" id="todayStrip">
+    <div>
+      <p class="today-strip-date"><strong id="stripDate">—</strong> <span id="stripGregorian"></span></p>
+      <p class="today-strip-occ" id="stripOccasion">—</p>
+    </div>
+    <a class="today-strip-link" href="today.html">تاریخ امروز ←</a>
+  </div>
+
   <!-- (2) Price strip -->
   <section id="prices" aria-label="قیمت‌های منتخب">
     <div class="section-head"><h2>قیمت‌های منتخب</h2><span class="gold-tag">مالی و طلا</span></div>
@@ -63,9 +72,18 @@
   <!-- (5) Full tool categories -->
   <section id="tools" aria-label="همه ابزارها">
     <div class="section-head"><h2>همه ابزارها و تبدیل‌ها</h2></div>
+    <div class="cat-chips" id="catChips" role="group" aria-label="دسته‌بندی ابزارها">
+      <button type="button" class="cat-chip active" data-cat="all">همه</button>
+      <button type="button" class="cat-chip" data-cat="finance">💰 مالی و قیمت</button>
+      <button type="button" class="cat-chip" data-cat="calendar">📅 تقویم و تاریخ</button>
+      <button type="button" class="cat-chip" data-cat="convert">🔄 تبدیل‌ها</button>
+      <button type="button" class="cat-chip" data-cat="cooking">🍳 آشپزی</button>
+      <button type="button" class="cat-chip" data-cat="text">📝 متن و فایل</button>
+      <button type="button" class="cat-chip" data-cat="offline">⚡ آفلاین و سریع</button>
+    </div>
     <p class="no-results" id="noResults">ابزاری با این عبارت پیدا نشد — عبارت دیگری را امتحان کنید.</p>
 
-    <div class="cat-title">💰 مالی و قیمت</div>
+    <div class="cat-title cat-finance" data-cat="finance">💰 مالی و قیمت</div>
     <div class="grid tool-list">
       <a class="tool-card gold" href="loan-installment.html" data-keywords="وام اقساط محاسبه وام اقساط ماهانه سود وام بانکی"><span class="icon">🏦</span><h3>محاسبه اقساط وام</h3><p>قسط ماهانه، سود کل و مبلغ نهایی وام</p></a>
       <a class="tool-card gold" href="gold-price.html" data-keywords="طلا قیمت طلا طلای ساخته شده اجرت ساخت طلا 18 عیار مظنه"><span class="icon">💍</span><h3>محاسبه قیمت طلای ساخته‌شده</h3><p>قیمت طلا با اجرت، سود و مالیات</p></a>
@@ -80,7 +98,7 @@
       <a class="tool-card" href="khoms-zakat.html" data-keywords="خمس زکات خمس 20 درصد نصاب زکات 85 گرم طلا سهم امام سهم سادات"><span class="icon">🕌</span><h3>محاسبه خمس و زکات</h3><p>خمس مازاد درآمد و زکات نقدین با نصاب طلا</p></a>
     </div>
 
-    <div class="cat-title">📅 تقویم و تاریخ</div>
+    <div class="cat-title cat-calendar" data-cat="calendar">📅 تقویم و تاریخ</div>
     <div class="grid tool-list">
       <a class="tool-card" href="today.html" data-keywords="تاریخ امروز امروز چندمه تاریخ شمسی میلادی قمری روز هفته"><span class="icon">🗓️</span><h3>تاریخ امروز</h3><p>تاریخ شمسی، میلادی و قمری امروز با روز هفته</p></a>
       <a class="tool-card" href="calendar-1406.html" data-keywords="تقویم 1406 تقویم سال ۱۴۰۶ تعطیلات رسمی مناسبت‌ها ماه"><span class="icon">📆</span><h3>تقویم ۱۴۰۶</h3><p>تقویم سال ۱۴۰۶ با تعطیلات رسمی و مناسبت‌ها</p></a>
@@ -89,18 +107,18 @@
       <a class="tool-card" href="age-calculator.html" data-keywords="سن محاسبه سن تاریخ تولد سال ماه روز چند سالمه تولد"><span class="icon">🎂</span><h3>محاسبه دقیق سن</h3><p>سن به سال، ماه و روز — شمسی و میلادی</p></a>
     </div>
 
-    <div class="cat-title">🔄 تبدیل‌ها</div>
+    <div class="cat-title cat-convert" data-cat="convert">🔄 تبدیل‌ها</div>
     <div class="grid tool-list">
       <a class="tool-card" href="date-converter.html" data-keywords="تاریخ مبدل تاریخ شمسی میلادی تبدیل تاریخ سن فاصله تاریخ تقویم"><span class="icon">📅</span><h3>مبدل تاریخ شمسی و میلادی</h3><p>تبدیل تاریخ، محاسبه سن و فاصله دو تاریخ</p></a>
       <a class="tool-card" href="number-to-words.html" data-keywords="عدد به حروف عدد حروف فارسی فاکتور چک تبدیل عدد"><span class="icon">🔢</span><h3>عدد به حروف فارسی</h3><p>برای فاکتور، چک و قرارداد</p></a>
     </div>
 
-    <div class="cat-title">🍳 آشپزی</div>
+    <div class="cat-title cat-cooking" data-cat="cooking">🍳 آشپزی</div>
     <div class="grid tool-list">
       <a class="tool-card" href="cooking-units.html" data-keywords="آشپزی پیمانه به گرم قاشق به گرم تبدیل پیمانه آرد شکر برنج روغن کره شیر"><span class="icon">🍳</span><h3>تبدیل واحد آشپزی</h3><p>پیمانه و قاشق به گرم برای آرد، شکر، برنج و…</p></a>
     </div>
 
-    <div class="cat-title">📝 متن و فایل</div>
+    <div class="cat-title cat-text" data-cat="text">📝 متن و فایل</div>
     <div class="grid tool-list">
       <a class="tool-card" href="word-counter.html" data-keywords="شمارش کلمات شمارش کاراکتر تعداد کلمات متن فارسی شمارنده کلمه جمله پاراگراف"><span class="icon">🔤</span><h3>شمارش کلمات متن فارسی</h3><p>کلمات، نویسه‌ها، جملات و زمان خواندن</p></a>
       <a class="tool-card" href="digit-converter.html" data-keywords="اعداد فارسی انگلیسی تبدیل عدد 123 ارقام فارسی به انگلیسی"><span class="icon">🔁</span><h3>تبدیل اعداد فارسی و انگلیسی</h3><p>۱۲۳ ↔ 123 در متن کامل</p></a>
@@ -109,7 +127,7 @@
       <a class="tool-card" href="persian-text-fixer.html" data-keywords="اصلاح متن فارسی نیم‌فاصله یکسان‌سازی نگارش غلط‌یابی حروف عربی فاصله‌گذاری"><span class="icon">✍️</span><h3>اصلاح نگارشی متن فارسی</h3><p>نیم‌فاصله، حروف عربی و فاصله‌گذاری</p></a>
     </div>
 
-    <div class="cat-title">⚡ آفلاین و سریع</div>
+    <div class="cat-title cat-offline" data-cat="offline">⚡ آفلاین و سریع</div>
     <div class="grid tool-list">
       <a class="tool-card" href="translator.html" data-keywords="مترجم ترجمه انگلیسی فارسی هوش مصنوعی رسمی غیررسمی عامیانه معنی کلمه جمله"><span class="icon">🌐</span><h3>مترجم هوش مصنوعی</h3><p>جمله در چهار لحن؛ واژه با معنی و مثال</p></a>
       <a class="tool-card" href="calculator.html" data-keywords="ماشین حساب حساب جمع تفریق ضرب تقسیم درصد حافظه"><span class="icon">🧮</span><h3>ماشین‌حساب</h3><p>جمع، تفریق، ضرب، تقسیم، درصد و حافظه</p></a>
@@ -128,7 +146,7 @@
       <p style="margin-bottom:2px;color:var(--muted)">امروز</p>
       <p class="big-date" id="todayJalali">—</p>
       <p class="meta" id="todayGregorian"></p>
-      <p style="font-size:14px;color:var(--muted)">اوقات شرعی، مناسبت‌ها و تقویم کاری به‌زودی به این بخش اضافه می‌شود.</p>
+      <p class="occ-line" id="calendarOccasion"></p>
       <div class="related" style="justify-content:center">
         <a href="today.html">تاریخ امروز</a>
         <a href="calendar-1406.html">تقویم ۱۴۰۶</a>
@@ -177,6 +195,7 @@
   </footer>
 </div>
 
+<script src="assets/occasions1406.js"></script>
 <script src="assets/common.js"></script>
 <script>
 // Today's Jalali date
@@ -188,24 +207,50 @@
     wd + '، ' + faNum(t.jd) + ' ' + J_MONTHS[t.jm - 1] + ' ' + faNum(t.jy);
   document.getElementById('todayGregorian').textContent =
     faNum(n.getDate()) + ' ' + G_MONTHS[n.getMonth()] + ' ' + faNum(n.getFullYear()) + ' میلادی';
+  // Today strip (top) + calendar section: date and occasion
+  var stripDate = document.getElementById('stripDate');
+  if (stripDate) {
+    stripDate.textContent = wd + '، ' + faNum(t.jd) + ' ' + J_MONTHS[t.jm - 1] + ' ' + faNum(t.jy);
+    document.getElementById('stripGregorian').textContent =
+      '· ' + faNum(n.getDate()) + ' ' + G_MONTHS[n.getMonth()] + ' ' + faNum(n.getFullYear()) + ' میلادی';
+    var occ = occasionLine(t.jy, t.jm, t.jd);
+    var occText = '';
+    if (occ && occ.kind === 'today') occText = '🎉 مناسبت امروز: ' + occ.text;
+    else if (occ && occ.kind === 'next') occText = '📅 مناسبت بعدی: ' + occ.text;
+    var stripOcc = document.getElementById('stripOccasion');
+    if (stripOcc) { stripOcc.textContent = occText; if (!occText) stripOcc.style.display = 'none'; }
+    var calOcc = document.getElementById('calendarOccasion');
+    if (calOcc) { calOcc.textContent = occText; if (!occText) calOcc.style.display = 'none'; }
+  }
 })();
 
-// Global search: filter tool cards client-side
+// Global search + category chips: filter tool cards client-side
 (function () {
   var input = document.getElementById('searchInput');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.tool-card'));
   var noResults = document.getElementById('noResults');
+  var titles = Array.prototype.slice.call(document.querySelectorAll('#tools .cat-title'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#catChips .cat-chip'));
+  var popular = document.getElementById('popular');
+  var activeCat = 'all';
+  // Tag every tool card with its category (from its section title).
+  titles.forEach(function (t) {
+    var grid = t.nextElementSibling;
+    if (!grid) return;
+    Array.prototype.forEach.call(grid.querySelectorAll('.tool-card'), function (c) { c.dataset.cat = t.dataset.cat; });
+  });
   function filter() {
     var q = input.value.trim();
     var shown = 0;
     cards.forEach(function (c) {
+      var inCat = activeCat === 'all' || c.dataset.cat === activeCat;
       var hay = (c.textContent + ' ' + (c.dataset.keywords || '')).toLowerCase();
-      var ok = !q || hay.indexOf(q.toLowerCase()) !== -1;
+      var ok = inCat && (!q || hay.indexOf(q.toLowerCase()) !== -1);
       c.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
     noResults.style.display = shown === 0 ? 'block' : 'none';
-    document.querySelectorAll('.cat-title').forEach(function (t) {
+    titles.forEach(function (t) {
       var next = t.nextElementSibling;
       var anyVisible = next && Array.prototype.some.call(next.querySelectorAll('.tool-card'), function (c) { return c.style.display !== 'none'; });
       t.style.display = anyVisible ? '' : 'none';
@@ -213,11 +258,21 @@
     });
     document.getElementById('popularGrid').style.display = q ? 'none' : '';
     document.querySelector('#popular .section-head').style.display = q ? 'none' : '';
+    popular.style.display = (q || activeCat !== 'all') ? 'none' : '';
   }
   input.addEventListener('input', filter);
   document.getElementById('searchBtn').addEventListener('click', function () {
     document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
     input.focus();
+  });
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      activeCat = chip.dataset.cat;
+      chips.forEach(function (x) { x.classList.toggle('active', x === chip); });
+      if (input.value) input.value = '';
+      filter();
+      document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
+    });
   });
 })();
 

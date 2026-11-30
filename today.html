@@ -90,15 +90,17 @@
   var yearLen = isLeapJalaaliYear(j.jy) ? 366 : 365;
   document.getElementById('todayMeta').textContent =
     'روز ' + faNum(dayOfYear) + ' از سال ' + faNum(j.jy) + ' — ' + faNum(yearLen - dayOfYear) + ' روز تا پایان سال مانده است.';
-  // Today's occasion (only when the date is inside 1406, the year we have verified data for)
-  if (j.jy === 1406 && OCCASIONS_1406[j.jm]) {
-    var occ = OCCASIONS_1406[j.jm].filter(function (o) { return o.d === j.jd; });
-    if (occ.length) {
-      document.getElementById('occasionCard').hidden = false;
-      document.getElementById('todayOccasion').textContent = occ.map(function (o) {
-        return o.t + (o.h ? ' (تعطیل رسمی)' : '');
-      }).join(' — ');
+  // Today's occasion (matched by Shamsi month/day from the verified 1406
+  // list; lunar occasions may shift ~1 day with moon sighting).
+  // If none today, show the next upcoming occasion instead.
+  var occ = occasionLine(j.jy, j.jm, j.jd);
+  if (occ && occ.kind !== 'none') {
+    document.getElementById('occasionCard').hidden = false;
+    if (occ.kind === 'next') {
+      var occTitle = document.querySelector('#occasionCard h2');
+      if (occTitle) occTitle.textContent = 'مناسبت بعدی';
     }
+    document.getElementById('todayOccasion').textContent = occ.text;
   }
 })();
 </script>
