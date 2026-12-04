@@ -30,7 +30,7 @@ name: Update live prices
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '0 * * * *' — Runs every 1 hour
   workflow_dispatch:
 
 permissions:
