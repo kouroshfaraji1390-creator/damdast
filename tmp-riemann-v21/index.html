@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ریمان — حل‌کنندهٔ ریاضی</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; font-family: Vazirmatn, Tahoma, sans-serif;
+    background: #0f172a; color: #e2e8f0;
+    display: flex; flex-direction: column; height: 100dvh;
+  }
+  header {
+    padding: 12px 16px; background: #1e293b; border-bottom: 1px solid #334155;
+    display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  }
+  header .logo {
+    width: 38px; height: 38px; border-radius: 12px; background: #6366f1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: #fff; flex-shrink: 0;
+  }
+  header h1 { font-size: 18px; margin: 0; color: #fff; }
+  header p { font-size: 12px; margin: 2px 0 0; color: #94a3b8; }
+  #chat {
+    flex: 1; overflow-y: auto; padding: 16px 12px; display: flex;
+    flex-direction: column; gap: 12px; max-width: 760px; width: 100%;
+    margin: 0 auto;
+  }
+  .msg { max-width: 92%; padding: 12px 14px; border-radius: 16px; line-height: 1.9; font-size: 15px; word-wrap: break-word; }
+  .msg.user { align-self: flex-start; background: #4f46e5; color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-end; background: #1e293b; border: 1px solid #334155; border-bottom-left-radius: 4px; }
+  .msg.bot .katex { color: #e2e8f0; font-size: 1.05em; }
+  .msg.bot pre { direction: ltr; text-align: left; background: #0f172a; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  .msg.bot code { direction: ltr; unicode-bidi: embed; }
+  .msg.bot ul, .msg.bot ol { padding-inline-start: 20px; margin: 6px 0; }
+  .badge {
+    display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 999px;
+    margin-top: 10px; margin-inline-end: 6px; font-weight: 700;
+  }
+  .badge.green { background: #14532d; color: #86efac; }
+  .badge.amber { background: #451a03; color: #fcd34d; }
+  .badge.gray { background: #334155; color: #cbd5e1; }
+  .badge.red { background: #450a0a; color: #fca5a5; }
+  .badge.blue { background: #172554; color: #93c5fd; }
+  .typing { color: #94a3b8; font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 0 12px 8px; }
+  .chip {
+    background: #1e293b; border: 1px solid #475569; color: #e2e8f0;
+    border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer;
+    font-family: inherit;
+  }
+  .chip:active { background: #334155; }
+  #composer {
+    flex-shrink: 0; display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: #1e293b; border-top: 1px solid #334155; max-width: 760px; width: 100%; margin: 0 auto;
+  }
+  #q {
+    flex: 1; font-family: inherit; font-size: 15px; padding: 12px 14px;
+    border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #e2e8f0;
+    outline: none; resize: none; min-height: 48px; max-height: 140px;
+  }
+  #q:focus { border-color: #6366f1; }
+  #send {
+    font-family: inherit; font-size: 15px; font-weight: 700; padding: 0 20px;
+    border-radius: 12px; border: none; background: #4f46e5; color: #fff; cursor: pointer;
+    min-height: 48px;
+  }
+  #send:disabled { opacity: .5; cursor: wait; }
+  footer { text-align: center; font-size: 11px; color: #64748b; padding: 6px 12px calc(8px + env(safe-area-inset-bottom)); background: #1e293b; }
+  .err { color: #fca5a5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">π</div>
+  <div>
+    <h1>ریمان</h1>
+    <p>حل‌کنندهٔ ریاضی — رایگان، با بررسی جواب پیش از نمایش</p>
+  </div>
+</header>
+
+<div id="chat"></div>
+
+<div class="chips" id="chips"></div>
+
+<div id="composer">
+  <textarea id="q" rows="1" placeholder="سؤال ریاضی‌ات را بپرس… (فارسی یا انگلیسی)"></textarea>
+  <button id="send">ارسال</button>
+</div>
+<footer>ریمان با چند مدل هوش مصنوعی رایگان کار می‌کند؛ هر جواب پیش از نمایش نقدِ خصمانه می‌شود و اگر تأیید نشد، تا ۵ بار از اول حل می‌کند. اگر باز هم تأیید نشد، بهترین جوابِ پیدا شده را با برچسب قرمز «تأیید نشد» نشان می‌دهد. جواب‌ها ممکن است اشتباه باشند؛ همیشه خودتان بررسی کنید. بررسی رسمی Lean هنوز اضافه نشده است.</footer>
+
+<script>
+'use strict';
+var WORKER_URL = 'https://riemann-solver.kourosh-faraji-1390.workers.dev/api/chat';
+var chatEl = document.getElementById('chat');
+var qEl = document.getElementById('q');
+var sendBtn = document.getElementById('send');
+var chipsEl = document.getElementById('chips');
+var busy = false;
+
+/* ---------- example questions ---------- */
+var EXAMPLES = [
+  '۱۲۳۴ ضربدر ۵۶۷۸ چند می‌شود؟',
+  'مجموع همهٔ اعداد کوچک‌تر از ۱۰۰۰ که بر ۳ یا ۵ بخش‌پذیرند چیست؟',
+  'ثابت کن رادیکال ۲ عددی گنگ است.',
+  'مشتق x^3 + 2x چیست؟',
+  'معادلهٔ x^2 - 5x + 6 = 0 را حل کن.'
+];
+EXAMPLES.forEach(function (ex) {
+  var b = document.createElement('button');
+  b.className = 'chip'; b.type = 'button'; b.textContent = ex;
+  b.addEventListener('click', function () { qEl.value = ex; qEl.focus(); });
+  chipsEl.appendChild(b);
+});
+
+/* ---------- tiny markdown -> html (safe: escapes HTML first) ---------- */
+function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function mdToHtml(md) {
+  // Hide sympy check blocks: they are machine verification, not part of the answer.
+  md = md.replace(/```sympy[\s\S]*?```/g, '');
+  var parts = [];
+  var re = /```(\w*)\n?([\s\S]*?)```/g, last = 0, m;
+  while ((m = re.exec(md)) !== null) {
+    parts.push({ t: 'text', s: md.slice(last, m.index) });
+    parts.push({ t: 'code', s: m[2] });
+    last = m.index + m[0].length;
+  }
+  parts.push({ t: 'text', s: md.slice(last) });
+  return parts.map(function (p) {
+    if (p.t === 'code') return '<pre><code>' + esc(p.s.replace(/\n$/, '')) + '</code></pre>';
+    var s = esc(p.s);
+    s = s.replace(/^### (.*)$/gm, '<h4>$1</h4>')
+         .replace(/^## (.*)$/gm, '<h3>$1</h3>')
+         .replace(/^# (.*)$/gm, '<h2>$1</h2>')
+         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+         .replace(/(^|\n)\s*\d+\.\s+/g, '$1• ')
+         .replace(/(^|\n)\s*[-*]\s+/g, '$1• ');
+    s = s.split(/\n{2,}/).map(function (para) {
+      return '<p style="margin:6px 0">' + para.replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+    return s;
+  }).join('');
+}
+function renderMath(el) {
+  if (window.renderMathInElement) {
+    try {
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    } catch (e) { /* leave raw LaTeX visible rather than failing */ }
+  }
+}
+function addMsg(cls, html) {
+  var d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.innerHTML = html;
+  chatEl.appendChild(d);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  return d;
+}
+
+/* ---------- Pyodide / SymPy check (lazy, runs in the browser) ---------- */
+var pyodideReady = null;
+function loadPyodideOnce() {
+  if (!pyodideReady) {
+    pyodideReady = (async function () {
+      var py = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' });
+      await py.loadPackage('sympy');
+      return py;
+    })().catch(function (e) { pyodideReady = null; throw e; });
+  }
+  return pyodideReady;
+}
+async function runSympyCheck(code) {
+  try {
+    var py = await loadPyodideOnce();
+    // Run the snippet in its own namespace, then read the `check` variable it defines.
+    var ns = py.globals.get('dict')();
+    py.runPython(code, { globals: ns });
+    var v = ns.get('check');
+    if (v === undefined || v === null) return { state: 'none' };
+    if (v === true) return { state: 'pass' };
+    if (v === false) return { state: 'fail' };
+    return { state: 'none' };
+  } catch (e) {
+    return { state: 'error', detail: String(e && e.message || e).slice(0, 120) };
+  }
+}
+
+/* ---------- badges (honest labels, no model names) ---------- */
+function badgeFor(verification) {
+  if (!verification) return { cls: 'gray', text: 'بدون برچسب تأیید' };
+  if (verification.status === 'verified') {
+    var n = verification.attempts || 1;
+    var r = verification.refutations || 0;
+    var extra = r > 0 ? ' (' + r + ' جوابِ غلط رد شد)' : '';
+    return { cls: 'green', text: '✓ پس از ' + n + ' تلاش و نقدِ خصمانه تأیید شد' + extra };
+  }
+  if (verification.status === 'consensus') {
+    return { cls: 'green', text: '✓ دو حل‌کنندهٔ مستقل به یک جواب رسیدند' };
+  }
+  if (verification.status === 'single') {
+    return { cls: 'amber', text: 'یک حل‌کننده پاسخ داد؛ توافق دوم به دست نیامد' };
+  }
+  if (verification.status === 'unverified') {
+    var u = verification.attempts || '?';
+    return { cls: 'red', text: '✗ پس از ' + u + ' تلاش تأیید نشد — این بهترین جوابِ پیدا شده است؛ قدم‌ها را خودت چک کن' };
+  }
+  return { cls: 'gray', text: 'تأیید نشده — با احتیاط استفاده کنید' };
+}
+function sympyBadge(r) {
+  if (r.state === 'pass') return { cls: 'green', text: '✓ بررسی نمادین (SymPy) تأیید شد' };
+  if (r.state === 'fail') return { cls: 'red', text: '✗ بررسی نمادین جواب را تأیید نکرد' };
+  if (r.state === 'error') return { cls: 'gray', text: 'بررسی نمادین اجرا نشد' };
+  return { cls: 'gray', text: 'بررسی نمادین برای این سؤال ممکن نبود' };
+}
+
+/* ---------- main ask flow ---------- */
+async function ask() {
+  var question = qEl.value.trim();
+  if (!question || busy) return;
+  busy = true; sendBtn.disabled = true;
+  qEl.value = '';
+  addMsg('user', esc(question));
+  var typing = addMsg('bot', '<span class="typing">در حال حل و نقدِ جواب… ممکن است کمی طول بکشد.</span>');
+
+  var controller = new AbortController();
+  var timer = setTimeout(function () { controller.abort(); }, 170000); // v2.1 loop: up to 5 solve->critique rounds
+  try {
+    var res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: question }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    var data = await res.json().catch(function () { return null; });
+    if (!res.ok || !data || !data.ok) {
+      var msg = (data && data.message) || ('خطای سرور (' + res.status + ')');
+      var extra = '';
+      if (data && data.error === 'unverified') {
+        extra = '<br><span class="badge red">✗ پس از ' + (data.attempts || '?') + ' تلاش، هیچ جواب تأییدشده‌ای پیدا نشد</span>';
+      }
+      typing.innerHTML = '<span class="err">متأسفم، جواب نگرفتم: ' + esc(msg) + '</span>' + extra + '<br>دوباره تلاش کن.';
+      return;
+    }
+    var html = mdToHtml(data.answer_markdown || 'جوابی برنگشت.');
+    var b = badgeFor(data.verification);
+    html += '<br><span class="badge ' + b.cls + '">' + esc(b.text) + '</span>';
+    typing.innerHTML = html;
+    renderMath(typing);
+    chatEl.scrollTop = chatEl.scrollHeight;
+
+    // SymPy verification runs in the browser, only if the answer supplied a check.
+    if (data.sympy_check) {
+      var badge = document.createElement('span');
+      badge.className = 'badge blue';
+      badge.textContent = 'در حال بررسی نمادین…';
+      typing.appendChild(badge);
+      var r = await runSympyCheck(data.sympy_check);
+      var sb = sympyBadge(r);
+      badge.className = 'badge ' + sb.cls;
+      badge.textContent = sb.text;
+    }
+  } catch (e) {
+    clearTimeout(timer);
+    var txt = (e && e.name === 'AbortError')
+      ? 'زمان حل تمام شد؛ سؤال را کوتاه‌تر بپرس یا دوباره تلاش کن.'
+      : 'به سرور وصل نشدم. اینترنت را بررسی کن و دوباره تلاش کن.';
+    typing.innerHTML = '<span class="err">' + esc(txt) + '</span>';
+  } finally {
+    busy = false; sendBtn.disabled = false; qEl.focus();
+  }
+}
+sendBtn.addEventListener('click', ask);
+qEl.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(); }
+});
+// Warm up Pyodide in the background so the first check is fast.
+if (window.loadPyodide) { setTimeout(function () { loadPyodideOnce().catch(function () {}); }, 3000); }
+
+addMsg('bot', 'سلام! 👋 من <strong>ریمان</strong> هستم؛ سؤال ریاضی‌ات را بپرس — از یک ضرب ساده تا یک اثبات. جواب را پیش از نمایش، با چند روش مستقل می‌سنجم و نتیجهٔ بررسی را هم کنار جواب می‌نویسم.');
+</script>
+</body>
+</html>
