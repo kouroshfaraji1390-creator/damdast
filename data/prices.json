@@ -2,42 +2,42 @@
   "items": [
     {
       "label": "طلای ۱۸ عیار (گرم)",
-      "value": 25684000,
+      "value": 25663700,
       "unit": "تومان"
     },
     {
       "label": "سکه امامی",
-      "value": 259650000,
+      "value": 259500000,
       "unit": "تومان"
     },
     {
       "label": "سکه بهار آزادی",
-      "value": 252900000,
+      "value": 253000000,
       "unit": "تومان"
     },
     {
       "label": "نیم‌سکه",
-      "value": 136150000,
+      "value": 137000000,
       "unit": "تومان"
     },
     {
       "label": "ربع‌سکه",
-      "value": 73650000,
+      "value": 73300000,
       "unit": "تومان"
     },
     {
       "label": "دلار آمریکا",
-      "value": 292900,
+      "value": 291700,
       "unit": "تومان"
     },
     {
       "label": "یورو",
-      "value": 319000,
+      "value": 314600,
       "unit": "تومان"
     }
   ],
-  "source": "نرخ — nerkh.io",
-  "source_url": "https://nerkh.io",
-  "updated_at": "۱۴۰۵ آذر ۲۰, جمعه ساعت ۱۱:۰۰",
-  "updated_at_iso": "2026-12-11T07:30:40.208Z"
+  "source": "الان‌چند — alanchand.com",
+  "source_url": "https://alanchand.com",
+  "updated_at": "۱۴۰۵ آذر ۲۱, شنبه ساعت ۱۰:۵۷",
+  "updated_at_iso": "2026-12-12T07:27:53.540Z"
 }
