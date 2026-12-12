@@ -1,4 +1,3 @@
-# ثبت ‌دوباره زمان‌بندی — ۱۴۰۵/۰۹/۰۷ 
 name: Update live prices
 
 # قیمت‌های زنده طلا، سکه و دلار را هر ۱۵ دقیقه از نرخ (nerkh.io) می‌گیرد و
@@ -30,7 +29,7 @@ name: Update live prices
 
 on:
   schedule:
-    - cron: '0 * * * *'  # Runs every 1 hour
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -47,11 +46,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Token missing/expired must NOT fail the run: the script falls back
+      # to free sources (Alanchand, then TGJU). Nerkh quota ran out
+      # 2026-12-12 (HTTP 460) with renewal impossible until ~5 Dey 1405.
       - name: Check NERKH_TOKEN secret
         run: |
           if [ -z "${{ secrets.NERKH_TOKEN }}" ]; then
-            echo "::error::GitHub secret NERKH_TOKEN is not set. Add the Nerkh API token in the repository Settings → Secrets and variables → Actions, then re-run this workflow."
-            exit 1
+            echo "::warning::NERKH_TOKEN secret is not set — script will use the free fallback sources."
           fi
 
       - name: Fetch prices and write data/prices.json
